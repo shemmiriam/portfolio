@@ -9,8 +9,13 @@ const roseText = '#9a5560'; // darker rose for small text on cream (AA contrast)
 const cream = '#fff8f5';
 const gold = 'linear-gradient(135deg, #e8b4a6 0%, #d4929a 48%, #c8a2c8 100%)';
 
-// From here the card turns landscape: identity on the left, actions and links on the right
-const wide = '@media (min-width: 760px)';
+// Landscape card: identity on the left, actions and links on the right. It applies to wide screens
+// and to any phone held sideways (phones are 560-930px wide in landscape).
+const wide = '@media (min-width: 760px), (orientation: landscape) and (min-width: 560px)';
+// A phone held sideways is also short (about 330-430px), so everything shrinks to fit
+const short = '@media (orientation: landscape) and (max-height: 560px)';
+// The smallest phones (about 640-700px wide sideways) cannot fit two columns of full-length values
+const tiny = '@media (orientation: landscape) and (max-height: 560px) and (max-width: 759px)';
 
 const rise = keyframes`
   from { opacity: 0; transform: translateY(14px); }
@@ -29,6 +34,7 @@ export const Stage = styled.div`
     radial-gradient(64rem 50rem at 50% 112%, rgba(200, 162, 200, 0.24), transparent 62%),
     #151021;
   ${wide} { padding-top: 1.4rem; padding-bottom: 3rem; }
+  ${short} { padding: 0.4rem 1.2rem 1.6rem; }
 `;
 
 export const TopBar = styled.div`
@@ -39,6 +45,7 @@ export const TopBar = styled.div`
   align-items: center;
   margin-bottom: 1.8rem;
   ${wide} { max-width: 98rem; margin-bottom: 0.6rem; }
+  ${short} { margin-bottom: 0; }
 `;
 
 export const BackLink = styled.a`
@@ -51,6 +58,7 @@ export const BackLink = styled.a`
   transition: color 0.25s ease;
   &:hover { color: #fff; }
   &:focus-visible { outline: 3px solid #e8b4a6; outline-offset: 3px; border-radius: 4px; }
+  ${short} { min-height: 3.6rem; font-size: 1.3rem; }
 `;
 
 export const Card = styled.article`
@@ -68,6 +76,7 @@ export const Card = styled.article`
     display: flex;
     max-width: 98rem;
   }
+  ${short} { border-radius: 2.4rem; }
 `;
 
 // ── Identity (left panel in landscape, top of the card in portrait) ─────────────
@@ -114,6 +123,7 @@ export const AvatarRing = styled.div`
     background: rgba(255, 255, 255, 0.7);
     box-shadow: 0 1rem 2.4rem rgba(59, 37, 64, 0.22);
   }
+  ${short} { width: 8.4rem; height: 8.4rem; margin-bottom: 0.8rem; }
 `;
 
 export const Avatar = styled.img`
@@ -134,6 +144,7 @@ export const Name = styled.h1`
   letter-spacing: 0.01em;
   color: ${plum};
   ${wide} { font-size: 3.4rem; }
+  ${short} { font-size: 2.6rem; }
 `;
 
 export const Role = styled.p`
@@ -208,6 +219,14 @@ export const Identity = styled.div`
     ${Role} { color: ${plum}; }
     ${Focus}, ${Meta} { color: #4c3552; }
     ${Tagline} { color: ${plum}; margin-top: 1.4rem; }
+    ${short} {
+      flex-basis: 31%;
+      padding: 1.4rem 1.2rem;
+      ${Role} { margin-top: 0.4rem; font-size: 1.1rem; letter-spacing: 0.14em; }
+      ${Focus}, ${Meta} { font-size: 1.2rem; }
+      ${Divider} { margin: 0.8rem auto; }
+      ${Tagline} { margin-top: 0.8rem; font-size: 1.25rem; line-height: 1.4; }
+    }
     ${Divider} {
       margin: 1.2rem auto;
       &::before, &::after { background: linear-gradient(90deg, transparent, rgba(59, 37, 64, 0.55)); }
@@ -236,6 +255,7 @@ export const Main = styled.div`
     justify-content: center;
     padding: 2.8rem 3rem;
   }
+  ${short} { padding: 1.2rem 1.6rem; }
 `;
 
 const buttonBase = `
@@ -265,6 +285,7 @@ export const Primary = styled.a`
   box-shadow: 0 0.8rem 2rem rgba(179, 95, 114, 0.35);
   &:hover { box-shadow: 0 1rem 2.4rem rgba(179, 95, 114, 0.45); }
   ${wide} { flex: 1.6 1 18rem; width: auto; margin-top: 0; min-height: 5rem; }
+  ${short} { min-height: 4rem; font-size: 1.4rem; }
 `;
 
 export const Pair = styled.div`
@@ -286,6 +307,7 @@ export const Ghost = styled.button`
   border: 1.5px solid rgba(201, 123, 132, 0.55);
   &:hover { background: rgba(201, 123, 132, 0.1); }
   ${wide} { flex: 1 1 11rem; min-height: 5rem; }
+  ${short} { min-height: 4rem; font-size: 1.3rem; }
 `;
 
 export const Actions = styled.div`
@@ -300,6 +322,7 @@ export const Live = styled.p`
   text-align: center;
   color: ${roseText};
   ${wide} { text-align: left; margin-top: 0.4rem; }
+  ${short} { min-height: 1.4rem; margin-top: 0.2rem; font-size: 1.2rem; }
 `;
 
 export const Links = styled.ul`
@@ -317,6 +340,8 @@ export const Links = styled.ul`
     /* an odd one out spans the full row instead of leaving a hole */
     li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   }
+  ${short} { grid-template-columns: repeat(auto-fit, minmax(19.5rem, 1fr)); gap: 0.5rem 0.8rem; margin-top: 0.4rem; }
+  ${tiny} { grid-template-columns: 1fr; }
 `;
 
 export const LinkRow = styled.a`
@@ -334,6 +359,7 @@ export const LinkRow = styled.a`
   &:hover { transform: translateY(-1px); border-color: ${rose}; background: rgba(201, 123, 132, 0.14); }
   &:focus-visible { outline: 3px solid ${plum}; outline-offset: 2px; }
   ${wide} { gap: 1.1rem; min-height: 5.2rem; padding: 0.6rem 1.2rem 0.6rem 0.8rem; }
+  ${short} { gap: 0.8rem; min-height: 3.6rem; padding: 0.3rem 0.8rem 0.3rem 0.5rem; border-radius: 1.4rem; }
 `;
 
 export const IconBubble = styled.span`
@@ -345,6 +371,7 @@ export const IconBubble = styled.span`
   color: #fff;
   background: ${gold};
   ${wide} { flex-basis: 3.6rem; height: 3.6rem; }
+  ${short} { flex-basis: 2.8rem; height: 2.8rem; }
 `;
 
 export const RowText = styled.span`
@@ -354,6 +381,7 @@ export const RowText = styled.span`
   small { font-size: 1.15rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: ${roseText}; }
   strong { font-size: 1.5rem; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   ${wide} { strong { font-size: 1.3rem; } }
+  ${short} { small { font-size: 0.95rem; } strong { font-size: 1.2rem; } }
 `;
 
 export const QrTitle = styled.h2`
@@ -362,6 +390,7 @@ export const QrTitle = styled.h2`
   font-weight: 600;
   color: ${plum};
   ${wide} { grid-area: title; align-self: end; }
+  ${short} { font-size: 1.5rem; }
 `;
 
 export const QrDesc = styled.p`
@@ -369,6 +398,7 @@ export const QrDesc = styled.p`
   font-size: 1.3rem;
   color: ${plumSoft};
   ${wide} { grid-area: desc; }
+  ${short} { font-size: 1.1rem; }
 `;
 
 export const QrUrl = styled(QrDesc)`
@@ -386,6 +416,7 @@ export const QrTile = styled.div`
   box-shadow: 0 0.8rem 2rem rgba(179, 95, 114, 0.18);
   img { display: block; width: 100%; height: 100%; }
   ${wide} { grid-area: qr; width: 12.4rem; height: 12.4rem; margin: 0; padding: 0.9rem; border-radius: 1.6rem; }
+  ${short} { width: 8rem; height: 8rem; padding: 0.5rem; border-radius: 1.2rem; }
 `;
 
 export const QrBlock = styled.section`
@@ -404,6 +435,7 @@ export const QrBlock = styled.section`
     padding-top: 1.6rem;
     text-align: left;
   }
+  ${short} { margin-top: 0.8rem; padding-top: 0.8rem; column-gap: 1.2rem; }
 `;
 
 export const FootLink = styled.a`
