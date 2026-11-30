@@ -5,9 +5,9 @@ import {
 } from 'react-icons/fi';
 import { personalInfo, CARD_URL, SITE_URL } from '../../constants/constants';
 import {
-  Stage, TopBar, BackLink, Card, Cover, Sprig, AvatarRing, Avatar, Body, Name, Role, Focus,
-  Divider, Meta, Tagline, Primary, Pair, Ghost, Links, LinkRow, IconBubble, RowText, QrBlock,
-  QrTile, Live, FootLink,
+  Stage, TopBar, BackLink, Card, Identity, Cover, Sprig, AvatarRing, Avatar, IdBody, Name, Role,
+  Focus, Divider, Meta, Tagline, Main, Actions, Primary, Pair, Ghost, Links, LinkRow, IconBubble,
+  RowText, QrBlock, QrTitle, QrDesc, QrUrl, QrTile, Live, FootLink,
 } from './DigitalCardStyles';
 
 // "Software Engineer | AI Solutions Engineer | Digital Public Infrastructure" -> headline + focus areas
@@ -99,42 +99,48 @@ const DigitalCard = () => {
       </TopBar>
 
       <Card aria-label={`${personalInfo.name}, digital business card`}>
-        <Cover>
-          <SprigArt flip />
-          <SprigArt />
-        </Cover>
-        <AvatarRing>
-          <Avatar src="/images/miriam-profile.jpg" alt={`Portrait of ${personalInfo.name}`} />
-        </AvatarRing>
+        <Identity>
+          <Cover>
+            <SprigArt flip />
+            <SprigArt />
+          </Cover>
+          <AvatarRing>
+            <Avatar src="/images/miriam-profile.jpg" alt={`Portrait of ${personalInfo.name}`} />
+          </AvatarRing>
 
-        <Body>
-          <Name>{personalInfo.name}</Name>
-          <Role>{headline}</Role>
-          {focus && <Focus>{focus}</Focus>}
-          <Divider aria-hidden="true"><span /></Divider>
-          <Meta>
-            {personalInfo.location && (
-              <span><FiMapPin aria-hidden="true" /> {personalInfo.location}</span>
-            )}
-          </Meta>
-          {personalInfo.tagline && <Tagline>“{personalInfo.tagline}”</Tagline>}
+          <IdBody>
+            <Name>{personalInfo.name}</Name>
+            <Role>{headline}</Role>
+            {focus && <Focus>{focus}</Focus>}
+            <Divider aria-hidden="true"><span /></Divider>
+            <Meta>
+              {personalInfo.location && (
+                <span><FiMapPin aria-hidden="true" /> {personalInfo.location}</span>
+              )}
+            </Meta>
+            {personalInfo.tagline && <Tagline>“{personalInfo.tagline}”</Tagline>}
+          </IdBody>
+        </Identity>
 
-          <Primary href="/api/vcard/" download="Miriam-Shem.vcf">
-            <FiUserPlus size="2rem" aria-hidden="true" /> Save to contacts
-          </Primary>
-          <Pair data-single={canShare ? 'false' : 'true'}>
-            {canShare && (
-              <Ghost type="button" onClick={share}>
-                <FiShare2 size="1.8rem" aria-hidden="true" /> Share card
+        <Main>
+          <Actions>
+            <Primary href="/api/vcard/" download="Miriam-Shem.vcf">
+              <FiUserPlus size="2rem" aria-hidden="true" /> Save to contacts
+            </Primary>
+            <Pair data-single={canShare ? 'false' : 'true'}>
+              {canShare && (
+                <Ghost type="button" onClick={share}>
+                  <FiShare2 size="1.8rem" aria-hidden="true" /> Share card
+                </Ghost>
+              )}
+              <Ghost type="button" onClick={copy}>
+                {note.startsWith('Link copied')
+                  ? <FiCheck size="1.8rem" aria-hidden="true" />
+                  : <FiCopy size="1.8rem" aria-hidden="true" />}
+                Copy link
               </Ghost>
-            )}
-            <Ghost type="button" onClick={copy}>
-              {note.startsWith('Link copied')
-                ? <FiCheck size="1.8rem" aria-hidden="true" />
-                : <FiCopy size="1.8rem" aria-hidden="true" />}
-              Copy link
-            </Ghost>
-          </Pair>
+            </Pair>
+          </Actions>
           <Live role="status" aria-live="polite">{note}</Live>
 
           <Links>
@@ -155,16 +161,16 @@ const DigitalCard = () => {
           </Links>
 
           <QrBlock>
-            <h2>Scan to connect</h2>
-            <p>Point your phone camera at the code to open my card.</p>
+            <QrTitle>Scan to connect</QrTitle>
+            <QrDesc>Point your phone camera at the code to open my card.</QrDesc>
             <QrTile>
               <img src="/images/card-qr.svg" alt={`QR code linking to ${CARD_URL}`} width="150" height="150" />
             </QrTile>
-            <p>{bare(CARD_URL)}</p>
+            <QrUrl>{bare(CARD_URL)}</QrUrl>
           </QrBlock>
 
           <FootLink href="/">View my full portfolio →</FootLink>
-        </Body>
+        </Main>
       </Card>
     </Stage>
   );

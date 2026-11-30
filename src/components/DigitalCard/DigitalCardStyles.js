@@ -9,6 +9,9 @@ const roseText = '#9a5560'; // darker rose for small text on cream (AA contrast)
 const cream = '#fff8f5';
 const gold = 'linear-gradient(135deg, #e8b4a6 0%, #d4929a 48%, #c8a2c8 100%)';
 
+// From here the card turns landscape: identity on the left, actions and links on the right
+const wide = '@media (min-width: 760px)';
+
 const rise = keyframes`
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: translateY(0); }
@@ -25,6 +28,7 @@ export const Stage = styled.div`
     radial-gradient(50rem 40rem at 104% 12%, rgba(212, 146, 154, 0.22), transparent 60%),
     radial-gradient(64rem 50rem at 50% 112%, rgba(200, 162, 200, 0.24), transparent 62%),
     #151021;
+  ${wide} { padding-top: 1.4rem; padding-bottom: 3rem; }
 `;
 
 export const TopBar = styled.div`
@@ -34,6 +38,7 @@ export const TopBar = styled.div`
   justify-content: space-between;
   align-items: center;
   margin-bottom: 1.8rem;
+  ${wide} { max-width: 98rem; margin-bottom: 0.6rem; }
 `;
 
 export const BackLink = styled.a`
@@ -59,7 +64,13 @@ export const Card = styled.article`
   box-shadow: 0 3rem 8rem rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(232, 180, 166, 0.55);
   animation: ${rise} 0.6s ease both;
   @media (prefers-reduced-motion: reduce) { animation: none; }
+  ${wide} {
+    display: flex;
+    max-width: 98rem;
+  }
 `;
+
+// ── Identity (left panel in landscape, top of the card in portrait) ─────────────
 
 export const Cover = styled.div`
   position: relative;
@@ -74,6 +85,7 @@ export const Cover = styled.div`
   }
   &::before { width: 18rem; height: 18rem; right: -5rem; top: -8rem; }
   &::after { width: 12rem; height: 12rem; left: -4rem; bottom: -7rem; }
+  ${wide} { display: none; }
 `;
 
 export const Sprig = styled.svg`
@@ -95,6 +107,13 @@ export const AvatarRing = styled.div`
   border-radius: 50%;
   background: ${gold};
   box-shadow: 0 1rem 2.4rem rgba(179, 95, 114, 0.35);
+  ${wide} {
+    width: 12rem;
+    height: 12rem;
+    margin: 0 auto 1.6rem;
+    background: rgba(255, 255, 255, 0.7);
+    box-shadow: 0 1rem 2.4rem rgba(59, 37, 64, 0.22);
+  }
 `;
 
 export const Avatar = styled.img`
@@ -107,12 +126,6 @@ export const Avatar = styled.img`
   border: 0.5rem solid ${cream};
 `;
 
-export const Body = styled.div`
-  padding: 1.8rem 2.4rem 2.6rem;
-  text-align: center;
-  @media ${({ theme }) => theme.breakpoints.xs} { padding: 1.6rem 1.6rem 2.2rem; }
-`;
-
 export const Name = styled.h1`
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
   font-size: 3.6rem;
@@ -120,6 +133,7 @@ export const Name = styled.h1`
   line-height: 1.15;
   letter-spacing: 0.01em;
   color: ${plum};
+  ${wide} { font-size: 3.4rem; }
 `;
 
 export const Role = styled.p`
@@ -170,6 +184,60 @@ export const Tagline = styled.p`
   color: #5a4560;
 `;
 
+export const Identity = styled.div`
+  text-align: center;
+  ${wide} {
+    position: relative;
+    overflow: hidden;
+    flex: 0 0 36%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 3.2rem 2.4rem;
+    background: ${gold};
+    &::before, &::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+    }
+    &::before { width: 24rem; height: 24rem; right: -10rem; top: -10rem; }
+    &::after { width: 18rem; height: 18rem; left: -7rem; bottom: -7rem; }
+    > * { position: relative; z-index: 1; }
+    /* text now sits on the gold, so use the plum tones for contrast */
+    ${Role} { color: ${plum}; }
+    ${Focus}, ${Meta} { color: #4c3552; }
+    ${Tagline} { color: ${plum}; margin-top: 1.4rem; }
+    ${Divider} {
+      margin: 1.2rem auto;
+      &::before, &::after { background: linear-gradient(90deg, transparent, rgba(59, 37, 64, 0.55)); }
+      span { background: ${plum}; }
+    }
+  }
+`;
+
+export const IdBody = styled.div`
+  padding: 1.8rem 2.4rem 0;
+  @media (max-width: 450px) { padding: 1.6rem 1.6rem 0; }
+  ${wide} { padding: 0; }
+`;
+
+// ── Main (actions, links, QR) ───────────────────────────────────────────────────
+
+export const Main = styled.div`
+  padding: 0 2.4rem 2.6rem;
+  text-align: center;
+  @media (max-width: 450px) { padding: 0 1.6rem 2.2rem; }
+  ${wide} {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2.8rem 3rem;
+  }
+`;
+
 const buttonBase = `
   display: inline-flex;
   align-items: center;
@@ -196,6 +264,7 @@ export const Primary = styled.a`
   background: linear-gradient(135deg, ${rose}, ${roseDeep});
   box-shadow: 0 0.8rem 2rem rgba(179, 95, 114, 0.35);
   &:hover { box-shadow: 0 1rem 2.4rem rgba(179, 95, 114, 0.45); }
+  ${wide} { flex: 1.6 1 18rem; width: auto; margin-top: 0; min-height: 5rem; }
 `;
 
 export const Pair = styled.div`
@@ -204,6 +273,8 @@ export const Pair = styled.div`
   gap: 1rem;
   margin-top: 1rem;
   &[data-single='true'] { grid-template-columns: 1fr; }
+  /* in landscape the buttons share one row with "Save to contacts" */
+  ${wide} { display: contents; }
 `;
 
 export const Ghost = styled.button`
@@ -214,6 +285,21 @@ export const Ghost = styled.button`
   background: transparent;
   border: 1.5px solid rgba(201, 123, 132, 0.55);
   &:hover { background: rgba(201, 123, 132, 0.1); }
+  ${wide} { flex: 1 1 11rem; min-height: 5rem; }
+`;
+
+export const Actions = styled.div`
+  ${wide} { display: flex; flex-wrap: wrap; gap: 1rem; }
+`;
+
+export const Live = styled.p`
+  min-height: 1.8rem;
+  margin-top: 0.6rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  text-align: center;
+  color: ${roseText};
+  ${wide} { text-align: left; margin-top: 0.4rem; }
 `;
 
 export const Links = styled.ul`
@@ -222,6 +308,15 @@ export const Links = styled.ul`
   gap: 0.9rem;
   margin-top: 0.8rem;
   text-align: left;
+  ${wide} {
+    display: grid;
+    /* two columns only when each is wide enough to show an email in full; otherwise one */
+    grid-template-columns: repeat(auto-fit, minmax(26.5rem, 1fr));
+    gap: 0.9rem 1rem;
+    margin-top: 1rem;
+    /* an odd one out spans the full row instead of leaving a hole */
+    li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  }
 `;
 
 export const LinkRow = styled.a`
@@ -238,6 +333,7 @@ export const LinkRow = styled.a`
   -webkit-tap-highlight-color: transparent;
   &:hover { transform: translateY(-1px); border-color: ${rose}; background: rgba(201, 123, 132, 0.14); }
   &:focus-visible { outline: 3px solid ${plum}; outline-offset: 2px; }
+  ${wide} { gap: 1.1rem; min-height: 5.2rem; padding: 0.6rem 1.2rem 0.6rem 0.8rem; }
 `;
 
 export const IconBubble = styled.span`
@@ -248,6 +344,7 @@ export const IconBubble = styled.span`
   border-radius: 50%;
   color: #fff;
   background: ${gold};
+  ${wide} { flex-basis: 3.6rem; height: 3.6rem; }
 `;
 
 export const RowText = styled.span`
@@ -256,20 +353,26 @@ export const RowText = styled.span`
   min-width: 0;
   small { font-size: 1.15rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: ${roseText}; }
   strong { font-size: 1.5rem; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  ${wide} { strong { font-size: 1.3rem; } }
 `;
 
-export const QrBlock = styled.section`
-  margin-top: 2.8rem;
-  padding-top: 2.4rem;
-  border-top: 1px dashed rgba(201, 123, 132, 0.5);
-  text-align: center;
-  h2 {
-    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-    font-size: 2rem;
-    font-weight: 600;
-    color: ${plum};
-  }
-  p { margin-top: 0.4rem; font-size: 1.3rem; color: ${plumSoft}; }
+export const QrTitle = styled.h2`
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 2rem;
+  font-weight: 600;
+  color: ${plum};
+  ${wide} { grid-area: title; align-self: end; }
+`;
+
+export const QrDesc = styled.p`
+  margin-top: 0.4rem;
+  font-size: 1.3rem;
+  color: ${plumSoft};
+  ${wide} { grid-area: desc; }
+`;
+
+export const QrUrl = styled(QrDesc)`
+  ${wide} { grid-area: url; align-self: start; margin-top: 0; font-weight: 600; }
 `;
 
 export const QrTile = styled.div`
@@ -282,15 +385,25 @@ export const QrTile = styled.div`
   border: 1.5px solid rgba(201, 123, 132, 0.45);
   box-shadow: 0 0.8rem 2rem rgba(179, 95, 114, 0.18);
   img { display: block; width: 100%; height: 100%; }
+  ${wide} { grid-area: qr; width: 12.4rem; height: 12.4rem; margin: 0; padding: 0.9rem; border-radius: 1.6rem; }
 `;
 
-export const Live = styled.p`
-  min-height: 1.8rem;
-  margin-top: 0.6rem;
-  font-size: 1.3rem;
-  font-weight: 600;
+export const QrBlock = styled.section`
+  margin-top: 2.8rem;
+  padding-top: 2.4rem;
+  border-top: 1px dashed rgba(201, 123, 132, 0.5);
   text-align: center;
-  color: ${roseText};
+  ${wide} {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: 'title qr' 'desc qr' 'url qr';
+    grid-template-rows: 1fr auto 1fr;
+    column-gap: 2rem;
+    align-items: center;
+    margin-top: 1.6rem;
+    padding-top: 1.6rem;
+    text-align: left;
+  }
 `;
 
 export const FootLink = styled.a`
@@ -303,4 +416,6 @@ export const FootLink = styled.a`
   border-bottom: 1px solid transparent;
   &:hover { border-bottom-color: ${roseText}; }
   &:focus-visible { outline: 3px solid ${plum}; outline-offset: 2px; border-radius: 4px; }
+  /* the "Full portfolio" link in the top bar already covers this in landscape */
+  ${wide} { display: none; }
 `;
