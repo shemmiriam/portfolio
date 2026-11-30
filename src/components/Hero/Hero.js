@@ -1,7 +1,7 @@
 import React from 'react';
 import { Section, SectionText, SectionTitle } from '../../styles/GlobalComponents';
 import Button from '../../styles/GlobalComponents/Button';
-import { HeroWrapper, ProfileSide, AvatarRing, AvatarImg, TextSide, ButtonRow } from './HeroStyles';
+import { HeroWrapper, ProfileSide, AvatarRing, AvatarImg, TextSide } from './HeroStyles';
 import { heroData, personalInfo } from '../../constants/constants';
 
 const Hero = () => (
@@ -19,14 +19,9 @@ const Hero = () => (
         <SectionText>
           {heroData.description}
         </SectionText>
-        <ButtonRow>
-          <Button href={personalInfo.resumeUrl} download>
-            {heroData.ctaSecondary}
-          </Button>
-          <Button href="/card/">
-            {heroData.ctaCard}
-          </Button>
-        </ButtonRow>
+        <Button href={personalInfo.resumeUrl} download>
+          {heroData.ctaSecondary}
+        </Button>
       </TextSide>
     </HeroWrapper>
   </Section>

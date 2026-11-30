@@ -81,20 +81,3 @@ export const TextSide = styled.div`
   flex: 1;
   min-width: 0;
 `;
-
-export const ButtonRow = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1.6rem;
-  margin-bottom: 40px;
-  /* the shared Button carries its own bottom margin; the row owns the spacing instead */
-  & > div { margin: 0; }
-  @media ${(props) => props.theme.breakpoints.sm} {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 1rem;
-    /* two stacked full-width buttons: give both a comfortable tap height */
-    & > div { height: 44px; margin-bottom: 0; }
-  }
-`;

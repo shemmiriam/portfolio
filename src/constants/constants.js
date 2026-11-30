@@ -36,7 +36,6 @@ export const heroData = {
   description: personalData.heroDescription,
   cta: "View My Work",
   ctaSecondary: "Download CV",
-  ctaCard: "My Digital Card",
 };
 
 export const navLinks = [
