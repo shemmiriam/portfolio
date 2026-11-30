@@ -13,6 +13,10 @@ import certificationsData from '../../content/certifications.json';
 import timelineData from '../../content/timeline.json';
 import accomplishmentsData from '../../content/accomplishments.json';
 
+export const SITE_URL = 'https://portfolio-shemmiriam.vercel.app';
+// The shareable digital business card (trailing slash matches next.config.js)
+export const CARD_URL = `${SITE_URL}/card/`;
+
 export const personalInfo = {
   name: personalData.name,
   title: personalData.title,
@@ -32,6 +36,7 @@ export const heroData = {
   description: personalData.heroDescription,
   cta: "View My Work",
   ctaSecondary: "Download CV",
+  ctaCard: "My Digital Card",
 };
 
 export const navLinks = [

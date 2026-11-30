@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import React from 'react';
-import { AiFillGithub, AiFillLinkedin, AiFillMail } from 'react-icons/ai';
+import { AiFillGithub, AiFillLinkedin, AiFillMail, AiFillIdcard } from 'react-icons/ai';
 import { Container, Div1, Div2, Div3, NavLink, SocialIcons } from './HeaderStyles';
 import { personalInfo, navLinks } from '../../constants/constants';
 
@@ -38,6 +38,11 @@ const Header = () => (
       <SocialIcons href={`mailto:${personalInfo.email}`} aria-label="Email">
         <AiFillMail size="3rem" />
       </SocialIcons>
+      <Link href="/card/" passHref>
+        <SocialIcons aria-label="Digital business card" title="Digital business card">
+          <AiFillIdcard size="3rem" />
+        </SocialIcons>
+      </Link>
     </Div3>
   </Container>
 );
