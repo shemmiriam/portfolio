@@ -3,7 +3,7 @@ import {
   FiArrowLeft, FiCheck, FiCopy, FiDownload, FiGithub, FiGlobe, FiInstagram,
   FiLinkedin, FiMail, FiMapPin, FiPhone, FiShare2, FiUserPlus,
 } from 'react-icons/fi';
-import { personalInfo, experience, CARD_URL, SITE_URL } from '../../constants/constants';
+import { personalInfo, CARD_URL, SITE_URL } from '../../constants/constants';
 import {
   Stage, TopBar, BackLink, Card, Cover, Sprig, AvatarRing, Avatar, Body, Name, Role, Focus,
   Divider, Meta, Tagline, Primary, Pair, Ghost, Links, LinkRow, IconBubble, RowText, QrBlock,
@@ -13,7 +13,6 @@ import {
 // "Software Engineer | AI Solutions Engineer | Digital Public Infrastructure" -> headline + focus areas
 const [headline, ...areas] = personalInfo.title.split('|').map((s) => s.trim());
 const focus = areas.map((a) => a.replace(/ Engineer$/, '')).join(' · ');
-const company = (experience[0] && experience[0].company) || '';
 
 const handle = (url) => url.replace(/\/+$/, '').split('/').pop();
 const bare = (url) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/+$/, '');
@@ -114,7 +113,6 @@ const DigitalCard = () => {
           {focus && <Focus>{focus}</Focus>}
           <Divider aria-hidden="true"><span /></Divider>
           <Meta>
-            {company && <span>{company}</span>}
             {personalInfo.location && (
               <span><FiMapPin aria-hidden="true" /> {personalInfo.location}</span>
             )}

@@ -14,7 +14,6 @@ export default function handler(req, res) {
     'VERSION:3.0',
     `N:${esc(rest.join(' '))};${esc(first)};;;`,
     `FN:${esc(personalInfo.name)}`,
-    current.company && `ORG:${esc(current.company)}`,
     current.role && `TITLE:${esc(current.role)}`,
     personalInfo.phone && `TEL;TYPE=CELL,VOICE:${esc(personalInfo.phone)}`,
     personalInfo.email && `EMAIL;TYPE=INTERNET,WORK:${esc(personalInfo.email)}`,
