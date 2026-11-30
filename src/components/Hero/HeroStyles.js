@@ -98,33 +98,3 @@ export const ButtonRow = styled.div`
     & > div { height: 44px; margin-bottom: 0; }
   }
 `;
-
-// Same footprint as the Download CV button, in the rose-gold of the digital card
-export const CardCta = styled.a`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  width: 262px;
-  max-width: 100%;
-  height: 64px;
-  border-radius: 50px;
-  font-size: 22px;
-  font-weight: 600;
-  color: #3b2540;
-  background: linear-gradient(135deg, #f1c9bb 0%, #e3a3a8 50%, #d3b0d3 100%);
-  box-shadow: 0 8px 22px rgba(212, 146, 154, 0.3);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  &:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(212, 146, 154, 0.45); cursor: pointer; }
-  &:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-  @media ${(props) => props.theme.breakpoints.md} {
-    width: 184px;
-    height: 48px;
-    font-size: 16px;
-  }
-  @media ${(props) => props.theme.breakpoints.sm} {
-    width: 100%;
-    height: 44px;
-    font-size: 15px;
-  }
-`;

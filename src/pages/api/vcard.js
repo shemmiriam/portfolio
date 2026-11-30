@@ -4,7 +4,6 @@ import { personalInfo, experience, SITE_URL } from '../../constants/constants';
 const esc = (v = '') => String(v).replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\;');
 
 // "Save contact" file for the digital card. Built from the same content as the site, so it never drifts.
-// The phone number is left out on purpose, in line with the public header and card.
 export default function handler(req, res) {
   const current = experience[0] || {};
   const [first, ...rest] = personalInfo.name.split(' ');
@@ -17,6 +16,7 @@ export default function handler(req, res) {
     `FN:${esc(personalInfo.name)}`,
     current.company && `ORG:${esc(current.company)}`,
     current.role && `TITLE:${esc(current.role)}`,
+    personalInfo.phone && `TEL;TYPE=CELL,VOICE:${esc(personalInfo.phone)}`,
     personalInfo.email && `EMAIL;TYPE=INTERNET,WORK:${esc(personalInfo.email)}`,
     `URL:${SITE_URL}/`,
     personalInfo.linkedin && `URL;TYPE=LinkedIn:${personalInfo.linkedin}`,

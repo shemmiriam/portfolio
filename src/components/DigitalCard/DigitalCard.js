@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   FiArrowLeft, FiCheck, FiCopy, FiDownload, FiGithub, FiGlobe, FiInstagram,
-  FiLinkedin, FiMail, FiMapPin, FiShare2, FiUserPlus,
+  FiLinkedin, FiMail, FiMapPin, FiPhone, FiShare2, FiUserPlus,
 } from 'react-icons/fi';
 import { personalInfo, experience, CARD_URL, SITE_URL } from '../../constants/constants';
 import {
@@ -33,6 +33,8 @@ const SprigArt = ({ flip }) => (
 
 const links = [
   { label: 'Email', value: personalInfo.email, href: `mailto:${personalInfo.email}`, Icon: FiMail },
+  // tel: wants digits only, so spaces are dropped from the link but kept in the visible number
+  { label: 'Phone', value: personalInfo.phone, href: personalInfo.phone && `tel:${personalInfo.phone.replace(/[^\d+]/g, '')}`, Icon: FiPhone },
   { label: 'LinkedIn', value: handle(personalInfo.linkedin || ''), href: personalInfo.linkedin, Icon: FiLinkedin, external: true },
   { label: 'GitHub', value: handle(personalInfo.github || ''), href: personalInfo.github, Icon: FiGithub, external: true },
   { label: 'Instagram', value: personalInfo.instagram ? `@${handle(personalInfo.instagram)}` : '', href: personalInfo.instagram, Icon: FiInstagram, external: true },
