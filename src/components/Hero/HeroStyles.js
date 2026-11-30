@@ -81,3 +81,9 @@ export const TextSide = styled.div`
   flex: 1;
   min-width: 0;
 `;
+
+// Centres the Download CV button under the intro text
+export const ButtonWrap = styled.div`
+  display: flex;
+  justify-content: center;
+`;
